@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Auth Callback — Mind Marrow</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #05070A; color: #F2EDE4; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+  .container { text-align: center; padding: 40px 20px; max-width: 600px; }
+  h1 { font-size: 1.4rem; font-weight: 600; margin-bottom: 24px; color: #00D4E4; }
+  .code-box { background: #0d1117; border: 1px solid #00D4E4; border-radius: 8px; padding: 20px 24px; font-family: monospace; font-size: 0.95rem; word-break: break-all; color: #F2EDE4; margin-bottom: 16px; cursor: pointer; }
+  .hint { color: #8a9099; font-size: 0.85rem; }
+  .copied { color: #00D4E4; font-size: 0.85rem; display: none; }
+  .error { color: #e74c3c; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1 id="title">Authorization complete</h1>
+  <div class="code-box" id="code-box" onclick="copyCode()">Loading...</div>
+  <p class="hint" id="hint">Click the box to copy, then paste into the terminal</p>
+  <p class="copied" id="copied">Copied to clipboard</p>
+</div>
+<script>
+  var params = new URLSearchParams(window.location.search);
+  var code = params.get('code');
+  var error = params.get('error');
+  var box = document.getElementById('code-box');
+  var title = document.getElementById('title');
+  var hint = document.getElementById('hint');
+
+  if (error) {
+    title.textContent = 'Authorization failed';
+    box.innerHTML = '<span class="error">' + error + '</span>';
+    hint.textContent = 'Close this tab and try again.';
+  } else if (code) {
+    box.textContent = code;
+  } else {
+    title.textContent = 'No code found';
+    box.textContent = 'Check the URL bar for ?code= parameter';
+    hint.textContent = 'Copy everything after code= and before &';
+  }
+
+  function copyCode() {
+    if (!code) return;
+    navigator.clipboard.writeText(code).then(function() {
+      document.getElementById('copied').style.display = 'block';
+      setTimeout(function() {
+        document.getElementById('copied').style.display = 'none';
+      }, 2000);
+    });
+  }
+</script>
+</body>
+</html>
