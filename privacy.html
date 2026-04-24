@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy — Mind Marrow</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #05070A; color: #F2EDE4; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; padding: 60px 20px; }
+  .container { max-width: 720px; margin: 0 auto; }
+  h1 { font-size: 2rem; font-weight: 700; letter-spacing: 0.08em; margin-bottom: 8px; }
+  .updated { color: #8a9099; font-size: 0.85rem; margin-bottom: 48px; }
+  h2 { font-size: 1rem; font-weight: 600; color: #00D4E4; margin: 36px 0 12px; letter-spacing: 0.06em; text-transform: uppercase; }
+  p { color: #c8c4bc; line-height: 1.8; margin-bottom: 16px; font-size: 0.95rem; }
+  ul { color: #c8c4bc; line-height: 1.8; margin-bottom: 16px; font-size: 0.95rem; padding-left: 24px; }
+  li { margin-bottom: 6px; }
+  a { color: #00D4E4; text-decoration: none; }
+  .back { display: inline-block; color: #8a9099; font-size: 0.85rem; margin-bottom: 48px; text-decoration: none; }
+  .back:hover { color: #F2EDE4; }
+</style>
+</head>
+<body>
+<div class="container">
+  <a href="/mindmarrow/" class="back">← Mind Marrow</a>
+  <h1>Privacy Policy</h1>
+  <p class="updated">Last updated: April 2026</p>
+
+  <h2>1. Overview</h2>
+  <p>Mind Marrow is a personal content publishing tool. This policy explains how the service handles data when using third-party platform integrations including TikTok, YouTube, and Instagram.</p>
+
+  <h2>2. Data We Access</h2>
+  <p>When connecting to social media platforms via OAuth, the service accesses only the permissions required to publish content. Specifically:</p>
+  <ul>
+    <li><strong>TikTok:</strong> Basic user info and video upload permissions</li>
+    <li><strong>YouTube:</strong> Permission to upload videos to the authorised account</li>
+    <li><strong>Instagram:</strong> Permission to publish Reels to the authorised account</li>
+  </ul>
+
+  <h2>3. Data We Do Not Collect</h2>
+  <p>This service does not:</p>
+  <ul>
+    <li>Collect personal data from platform users or viewers</li>
+    <li>Store platform user data on external servers</li>
+    <li>Share any data with third parties</li>
+    <li>Use data for advertising or analytics purposes</li>
+    <li>Access follower data, direct messages, or any data beyond what is required to publish content</li>
+  </ul>
+
+  <h2>4. Authentication Tokens</h2>
+  <p>OAuth access tokens obtained during platform authentication are stored locally on the account holder's device in a .env configuration file. These tokens are never transmitted to any server other than the respective platform's official API endpoints. Tokens are used solely to authenticate content upload requests.</p>
+
+  <h2>5. Content Data</h2>
+  <p>Video files and associated metadata (captions, titles, tags) are stored locally on the account holder's device. These files are uploaded directly to the respective social media platform APIs and are not stored or processed by any third-party service.</p>
+
+  <h2>6. Single User</h2>
+  <p>This is a single-user personal tool. All API access is made on behalf of one authorised content creator who owns and operates all connected social media accounts.</p>
+
+  <h2>7. Third-Party Platform Privacy</h2>
+  <p>Content published to TikTok, YouTube, and Instagram is subject to the privacy policies of those platforms. We encourage you to review:</p>
+  <ul>
+    <li><a href="https://www.tiktok.com/legal/privacy-policy" target="_blank">TikTok Privacy Policy</a></li>
+    <li><a href="https://policies.google.com/privacy" target="_blank">Google / YouTube Privacy Policy</a></li>
+    <li><a href="https://privacycenter.instagram.com/policy" target="_blank">Instagram Privacy Policy</a></li>
+  </ul>
+
+  <h2>8. Data Deletion</h2>
+  <p>To revoke the service's access to any platform account, visit the connected apps or permissions section in the respective platform's settings and remove access. Locally stored tokens can be deleted by removing the .env configuration file.</p>
+
+  <h2>9. Contact</h2>
+  <p>For privacy questions, contact: <a href="mailto:mindmarrow64@gmail.com">mindmarrow64@gmail.com</a></p>
+</div>
+</body>
+</html>
